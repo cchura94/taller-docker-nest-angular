@@ -1,0 +1,349 @@
+.page-container {
+  padding: 24px;
+  background: #f5f7fa;
+  min-height: 100%;
+}
+
+
+// HEADER
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+    color: #1f2937;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+  }
+
+  button {
+    height: 44px;
+  }
+}
+
+
+// FILTROS
+
+.filters-card {
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(160px, 1fr))
+    auto;
+
+  gap: 16px;
+  align-items: center;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+  button {
+    height: 44px;
+  }
+}
+
+
+// TABLA
+
+.table-card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table-content {
+  padding: 0 !important;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.notas-table {
+  width: 100%;
+  min-width: 1000px;
+}
+
+th.mat-mdc-header-cell {
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+}
+
+td.mat-mdc-cell,
+th.mat-mdc-header-cell {
+  padding: 14px 16px;
+}
+
+tr.mat-mdc-row {
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: #f8fafc;
+  }
+}
+
+
+// TIPO
+
+.tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  mat-icon {
+    font-size: 19px;
+    width: 19px;
+    height: 19px;
+  }
+
+  &.compra {
+    color: #2563eb;
+  }
+
+  &.venta {
+    color: #059669;
+  }
+}
+
+
+// PERSONA
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 180px;
+
+  strong {
+    display: block;
+    color: #374151;
+    font-size: 14px;
+  }
+
+  small {
+    display: block;
+    margin-top: 3px;
+    color: #9ca3af;
+    font-size: 12px;
+  }
+}
+
+.person-icon {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  background: #eef2ff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon {
+    color: #4f46e5;
+    font-size: 19px;
+  }
+}
+
+
+// TOTAL
+
+.total {
+  color: #111827;
+  white-space: nowrap;
+}
+
+
+// ESTADO
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.estado-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.estado.activo {
+  color: #15803d;
+  background: #dcfce7;
+
+  .estado-dot {
+    background: #22c55e;
+  }
+}
+
+.estado.pendiente {
+  color: #b45309;
+  background: #fef3c7;
+
+  .estado-dot {
+    background: #f59e0b;
+  }
+}
+
+.estado.anulado {
+  color: #b91c1c;
+  background: #fee2e2;
+
+  .estado-dot {
+    background: #ef4444;
+  }
+}
+
+
+// ACCIONES
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+
+// LOADING
+
+.loading-container {
+  min-height: 300px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 16px;
+
+  color: #64748b;
+}
+
+
+// SIN DATOS
+
+.no-data {
+  text-align: center;
+  padding: 70px 20px !important;
+
+  mat-icon {
+    width: 48px;
+    height: 48px;
+
+    font-size: 48px;
+
+    color: #cbd5e1;
+  }
+
+  h3 {
+    margin: 12px 0 4px;
+
+    color: #475569;
+    font-size: 17px;
+  }
+
+  p {
+    margin: 0;
+
+    color: #94a3b8;
+    font-size: 14px;
+  }
+}
+
+
+// RESPONSIVE
+
+@media (max-width: 1100px) {
+
+  .filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-actions {
+    grid-column: 1 / -1;
+  }
+
+}
+
+
+@media (max-width: 600px) {
+
+  .page-container {
+    padding: 16px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    gap: 16px;
+
+    h1 {
+      font-size: 24px;
+    }
+
+    button {
+      width: 44px;
+
+      mat-icon {
+        margin: 0;
+      }
+
+      // Si quieres ocultar "Nueva nota" en móvil
+      font-size: 0;
+    }
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-actions {
+    grid-column: auto;
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

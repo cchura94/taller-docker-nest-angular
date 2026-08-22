@@ -1,0 +1,123 @@
+<mat-sidenav-container class="sidenav-container">
+  <!-- Sidenav Lateral -->
+  <mat-sidenav
+    #drawer
+    class="sidenav"
+    fixedInViewport
+    [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+    [mode]="(isHandset$ | async) ? 'over' : 'side'"
+    [opened]="(isHandset$ | async) === false">
+    
+    <!-- Header del Sidenav -->
+    <mat-toolbar class="sidenav-header">
+      <mat-icon color="primary" class="logo-icon">storefront</mat-icon>
+      <span class="brand-name">Mi Empresa</span>
+    </mat-toolbar>
+
+    <mat-divider></mat-divider>
+
+    <!-- Menú Principal -->
+    <mat-nav-list class="nav-menu">
+      <div class="menu-label">GENERAL</div>
+      
+      <a mat-list-item routerLink="/admin" routerLinkActive="active-item">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Dashboard</span>
+      </a>
+
+      <a mat-list-item routerLink="/admin/usuarios" routerLinkActive="active-item">
+        <mat-icon matListItemIcon>people</mat-icon>
+        <span matListItemTitle>Usuarios</span>
+      </a>
+
+      <mat-divider class="my-8"></mat-divider>
+      <div class="menu-label">CATÁLOGOS</div>
+
+      <!-- Módulo Desplegable de Inventario -->
+      <mat-expansion-panel [class.mat-elevation-z0]="true" class="custom-expansion">
+        <mat-expansion-panel-header class="expansion-header">
+          <mat-panel-title class="flex-align">
+            <mat-icon class="menu-icon">inventory_2</mat-icon>
+            <span>Inventarios</span>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <mat-nav-list class="sub-nav-list">
+          <a mat-list-item routerLink="/admin/categoria" routerLinkActive="active-item">
+            <mat-icon matListItemIcon class="sub-icon">category</mat-icon>
+            <span matListItemTitle>Categorías</span>
+          </a>
+          <a mat-list-item routerLink="/admin/producto" routerLinkActive="active-item">
+            <mat-icon matListItemIcon class="sub-icon">inventory</mat-icon>
+            <span matListItemTitle>Productos</span>
+          </a>
+          <a mat-list-item routerLink="/admin/sucursal" routerLinkActive="active-item">
+            <mat-icon matListItemIcon class="sub-icon">store</mat-icon>
+            <span matListItemTitle>Sucursales</span>
+          </a>
+          <a mat-list-item routerLink="/admin/almacen" routerLinkActive="active-item">
+            <mat-icon matListItemIcon class="sub-icon">warehouse</mat-icon>
+            <span matListItemTitle>Almacenes</span>
+          </a>
+        </mat-nav-list>
+      </mat-expansion-panel>
+
+      <mat-divider class="my-8"></mat-divider>
+      <div class="menu-label">OPERACIONES</div>
+
+      <a mat-list-item routerLink="/admin/nota/compra" routerLinkActive="active-item">
+        <mat-icon matListItemIcon>shopping_cart</mat-icon>
+        <span matListItemTitle>Nota de Compra</span>
+      </a>
+
+      <a mat-list-item routerLink="/admin/nota/venta" routerLinkActive="active-item">
+        <mat-icon matListItemIcon>point_of_sale</mat-icon>
+        <span matListItemTitle>Nota de Venta</span>
+      </a>
+
+      <a mat-list-item routerLink="/admin/nota" routerLinkActive="active-item">
+        <mat-icon matListItemIcon>receipt_long</mat-icon>
+        <span matListItemTitle>Lista de Notas</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- Contenido Principal -->
+  <mat-sidenav-content>
+    <!-- Top Toolbar -->
+    <mat-toolbar color="primary" class="main-toolbar">
+      <button
+        type="button"
+        aria-label="Toggle sidenav"
+        mat-icon-button
+        class="menu-boton"
+        (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+
+      <span>Panel de Administración</span>
+      <span class="spacer"></span>
+
+      <!-- Menú Perfil de Usuario -->
+      <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="Opciones de usuario">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu" xPosition="before">
+        <a mat-menu-item routerLink="/admin/perfil">
+          <mat-icon>person</mat-icon>
+          <span>Mi Perfil</span>
+        </a>
+        <mat-divider></mat-divider>
+        <button mat-menu-item routerLink="/auth/login">
+          <mat-icon color="warn">logout</mat-icon>
+          <span>Cerrar Sesión</span>
+        </button>
+      </mat-menu>
+    </mat-toolbar>
+
+    <!-- Área de trabajo -->
+    <main class="dashboard-content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

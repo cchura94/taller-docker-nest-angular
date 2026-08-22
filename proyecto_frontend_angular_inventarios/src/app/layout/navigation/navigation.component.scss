@@ -1,0 +1,107 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 260px;
+  background-color: #f8f9fa;
+  border-right: 1px solid #e0e0e0;
+}
+
+.sidenav-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  background: transparent;
+}
+
+.logo-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.brand-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+.menu-label {
+  padding: 12px 16px 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #757575;
+  letter-spacing: 0.8px;
+}
+
+.nav-menu mat-icon {
+  margin-right: 12px;
+  color: #616161;
+}
+
+/* Submenús */
+.custom-expansion {
+  background: transparent !important;
+}
+
+.expansion-header {
+  padding: 0 16px !important;
+}
+
+.flex-align {
+  display: flex;
+  align-items: center;
+}
+
+.menu-icon {
+  margin-right: 12px;
+  color: #616161;
+}
+
+.sub-nav-list {
+  padding-left: 12px !important;
+}
+
+.sub-icon {
+  font-size: 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* Indicador de ítem activo */
+.active-item {
+  background-color: rgba(63, 81, 181, 0.1) !important;
+  color: #3f51b5 !important;
+  border-left: 4px solid #3f51b5;
+}
+
+.active-item mat-icon {
+  color: #3f51b5 !important;
+}
+
+/* Layout General */
+.main-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.dashboard-content {
+  padding: 24px;
+  min-height: calc(100vh - 64px);
+  box-sizing: border-box;
+}
+
+.my-8 {
+  margin: 8px 0;
+}
+
+.menu-boton{
+  color: white;
+}

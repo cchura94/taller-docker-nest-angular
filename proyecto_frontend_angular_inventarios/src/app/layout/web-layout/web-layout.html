@@ -1,0 +1,27 @@
+<mat-toolbar color="primary" class="navbar">
+  <span class="brand" routerLink="/">Mi Sitio</span>
+  
+  <span class="spacer"></span>
+
+  <nav class="nav-links">
+    <a mat-button routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+      <mat-icon>home</mat-icon> INICIO
+    </a>
+    <a mat-button routerLink="/nosotros" routerLinkActive="active-link">
+      <mat-icon>info</mat-icon> ACERCA DE NOSOTROS
+    </a>
+    <a mat-button routerLink="/servicios" routerLinkActive="active-link">
+      <mat-icon>build</mat-icon> SERVICIOS
+    </a>
+    <a mat-button routerLink="/auth/login" routerLinkActive="active-link">
+      <mat-icon>login</mat-icon> INGRESAR
+    </a>
+    <a mat-raised-button color="accent" routerLink="/auth/register" routerLinkActive="active-link">
+      <mat-icon>person_add</mat-icon> REGISTRARSE
+    </a>
+  </nav>
+</mat-toolbar>
+
+<main class="content">
+  <router-outlet />
+</main>

@@ -1,0 +1,548 @@
+<div class="page-container">
+
+  <!-- CABECERA -->
+ <div class="page-header">
+
+  <div>
+
+    <h1>
+      Notas
+    </h1>
+
+    <p>
+      Administración de notas de compra y venta
+    </p>
+
+  </div>
+
+
+  <div class="header-actions">
+
+    <button
+      mat-stroked-button
+      color="warn"
+      type="button"
+      [disabled]="downloadingPdf()"
+      (click)="descargarReportePdf()"
+    >
+
+      @if (downloadingPdf()) {
+
+        <mat-spinner
+          diameter="18"
+        ></mat-spinner>
+
+      } @else {
+
+        <mat-icon>
+          picture_as_pdf
+        </mat-icon>
+
+      }
+
+      Reporte PDF
+
+    </button>
+
+
+    <button
+      mat-raised-button
+      color="primary"
+      type="button"
+    >
+
+      <mat-icon>
+        add
+      </mat-icon>
+
+      Nueva nota
+
+    </button>
+
+  </div>
+
+</div>
+
+
+  <!-- FILTROS -->
+  <mat-card class="filters-card">
+
+    <mat-card-content>
+
+      <div class="filters">
+
+        <!-- TIPO -->
+        <mat-form-field appearance="outline">
+          <mat-label>Tipo de nota</mat-label>
+
+          <mat-select
+            [value]="tipoNota()"
+            (selectionChange)="tipoNota.set($event.value)"
+          >
+
+            <mat-option value="">
+              Todos
+            </mat-option>
+
+            <mat-option value="compra">
+              Compra
+            </mat-option>
+
+            <mat-option value="venta">
+              Venta
+            </mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
+
+        <!-- ESTADO -->
+        <mat-form-field appearance="outline">
+          <mat-label>Estado</mat-label>
+
+          <mat-select
+            [value]="estadoNota()"
+            (selectionChange)="estadoNota.set($event.value)"
+          >
+
+            <mat-option value="">
+              Todos
+            </mat-option>
+
+            <mat-option value="ACTIVO">
+              Activo
+            </mat-option>
+
+            <mat-option value="PENDIENTE">
+              Pendiente
+            </mat-option>
+
+            <mat-option value="ANULADO">
+              Anulado
+            </mat-option>
+
+          </mat-select>
+
+        </mat-form-field>
+
+
+        <!-- DESDE -->
+        <mat-form-field appearance="outline">
+          <mat-label>Desde</mat-label>
+
+          <input
+            matInput
+            type="date"
+            [value]="desde()"
+            (input)="desde.set($any($event.target).value)"
+          >
+
+        </mat-form-field>
+
+
+        <!-- HASTA -->
+        <mat-form-field appearance="outline">
+          <mat-label>Hasta</mat-label>
+
+          <input
+            matInput
+            type="date"
+            [value]="hasta()"
+            (input)="hasta.set($any($event.target).value)"
+          >
+
+        </mat-form-field>
+
+
+        <!-- BOTONES -->
+        <div class="filter-actions">
+
+          <button
+            mat-raised-button
+            color="primary"
+            type="button"
+            (click)="aplicarFiltros()"
+          >
+            <mat-icon>search</mat-icon>
+            Buscar
+          </button>
+
+          <button
+            mat-stroked-button
+            type="button"
+            (click)="limpiarFiltros()"
+          >
+            <mat-icon>clear</mat-icon>
+            Limpiar
+          </button>
+
+        </div>
+
+      </div>
+
+    </mat-card-content>
+
+  </mat-card>
+
+
+  <!-- TABLA -->
+  <mat-card class="table-card">
+
+    <mat-card-content class="table-content">
+
+      <!-- LOADING -->
+      @if (loading()) {
+
+        <div class="loading-container">
+
+          <mat-spinner diameter="40"></mat-spinner>
+
+          <span>
+            Cargando notas...
+          </span>
+
+        </div>
+
+      }
+
+
+      @if (!loading()) {
+
+        <div class="table-container">
+
+          <table
+            mat-table
+            [dataSource]="notas()"
+            class="notas-table"
+          >
+
+            <!-- NUMERO -->
+            <ng-container matColumnDef="numero">
+
+              <th mat-header-cell *matHeaderCellDef>
+                Nº
+              </th>
+
+              <td mat-cell *matCellDef="let nota">
+
+                <strong>
+                  {{ nota.numero ?? nota.id }}
+                </strong>
+
+              </td>
+
+            </ng-container>
+
+
+            <!-- TIPO -->
+            <ng-container matColumnDef="tipo">
+
+              <th mat-header-cell *matHeaderCellDef>
+                Tipo
+              </th>
+
+              <td mat-cell *matCellDef="let nota">
+
+                <span
+                  class="tipo"
+                  [class.compra]="nota.tipo_nota === 'compra'"
+                  [class.venta]="nota.tipo_nota === 'venta'"
+                >
+
+                  <mat-icon>
+                    {{ nota.tipo_nota === 'compra'
+                      ? 'shopping_cart'
+                      : 'point_of_sale'
+                    }}
+                  </mat-icon>
+
+                  {{ getTipoNota(nota.tipo_nota) }}
+
+                </span>
+
+              </td>
+
+            </ng-container>
+
+
+            <!-- FECHA -->
+            <ng-container matColumnDef="fecha">
+
+              <th mat-header-cell *matHeaderCellDef>
+                Fecha
+              </th>
+
+              <td mat-cell *matCellDef="let nota">
+
+                {{ nota.fecha | date:'dd/MM/yyyy' }}
+
+              </td>
+
+            </ng-container>
+
+
+            <!-- CLIENTE / PROVEEDOR -->
+            <ng-container matColumnDef="clienteproveedor">
+
+              <th mat-header-cell *matHeaderCellDef>
+                Cliente / Proveedor
+              </th>
+
+              <td mat-cell *matCellDef="let nota">
+
+                <div class="person">
+
+                  <div class="person-icon">
+
+                    <mat-icon>
+                      person
+                    </mat-icon>
+
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      {{
+                        nota.clienteproveedor?.razon_social ??
+                        nota.clienteproveedor?.nombre ??
+                        nota.clienteproveedor?.nombre_completo ??
+                        'Sin registro'
+                      }}
+                    </strong>
+
+                    @if (nota.clienteproveedor?.nit) {
+
+                      <small>
+                        NIT: {{ nota.clienteproveedor.nit }}
+                      </small>
+
+                    }
+
+                  </div>
+
+                </div>
+
+              </td>
+
+            </ng-container>
+
+
+            <!-- TOTAL -->
+            <ng-container matColumnDef="total">
+
+  <th mat-header-cell *matHeaderCellDef>
+    Total
+  </th>
+
+  <td mat-cell *matCellDef="let nota">
+
+    <strong class="total">
+
+      Bs.
+      {{ getTotal(nota) | number:'1.2-2' }}
+
+    </strong>
+
+  </td>
+
+</ng-container>
+
+
+            <!-- ESTADO -->
+            <ng-container matColumnDef="estado">
+
+              <th mat-header-cell *matHeaderCellDef>
+                Estado
+              </th>
+
+              <td mat-cell *matCellDef="let nota">
+
+                <span
+                  class="estado"
+                  [class.activo]="nota.estado_nota === 'ACTIVO'"
+                  [class.anulado]="nota.estado_nota === 'ANULADO'"
+                  [class.pendiente]="nota.estado_nota === 'PENDIENTE'"
+                >
+
+                  <span class="estado-dot"></span>
+
+                  {{ getEstadoNota(nota.estado_nota) }}
+
+                </span>
+
+              </td>
+
+            </ng-container>
+
+
+            <!-- USUARIO -->
+            <ng-container matColumnDef="usuario">
+
+  <th mat-header-cell *matHeaderCellDef>
+    Usuario
+  </th>
+
+  <td mat-cell *matCellDef="let nota">
+
+    <div class="usuario">
+
+      <mat-icon>
+        account_circle
+      </mat-icon>
+
+      {{ nota.user?.name || '—' }}
+
+    </div>
+
+  </td>
+
+</ng-container>
+
+
+            <!-- ACCIONES -->
+            <ng-container matColumnDef="acciones">
+
+  <th mat-header-cell *matHeaderCellDef>
+    Acciones
+  </th>
+
+  <td mat-cell *matCellDef="let nota">
+
+    <div class="actions">
+
+      <!-- VER PRODUCTOS -->
+
+      <button
+        mat-icon-button
+        color="primary"
+        matTooltip="Ver productos"
+        type="button"
+        (click)="verNota(nota)"
+      >
+
+        <mat-icon>
+          visibility
+        </mat-icon>
+
+      </button>
+
+
+      <!-- PDF -->
+
+      <button
+        mat-icon-button
+        color="warn"
+        matTooltip="Descargar PDF"
+        type="button"
+        (click)="descargarPdfNota(nota)"
+      >
+
+        <mat-icon>
+          picture_as_pdf
+        </mat-icon>
+
+      </button>
+
+
+      <!-- EDITAR -->
+
+      <button
+        mat-icon-button
+        matTooltip="Editar nota"
+        type="button"
+        (click)="editarNota(nota)"
+      >
+
+        <mat-icon>
+          edit
+        </mat-icon>
+
+      </button>
+
+
+      <!-- ELIMINAR -->
+
+      <button
+        mat-icon-button
+        color="warn"
+        matTooltip="Eliminar nota"
+        type="button"
+        (click)="eliminarNota(nota)"
+      >
+
+        <mat-icon>
+          delete
+        </mat-icon>
+
+      </button>
+
+    </div>
+
+  </td>
+
+</ng-container>
+
+
+            <!-- HEADER -->
+            <tr
+              mat-header-row
+              *matHeaderRowDef="displayedColumns"
+            ></tr>
+
+
+            <!-- ROW -->
+            <tr
+              mat-row
+              *matRowDef="let row; columns: displayedColumns;"
+            ></tr>
+
+
+            <!-- SIN DATOS -->
+            <tr *matNoDataRow>
+
+              <td
+                [attr.colspan]="displayedColumns.length"
+                class="no-data"
+              >
+
+                <mat-icon>
+                  description
+                </mat-icon>
+
+                <h3>
+                  No se encontraron notas
+                </h3>
+
+                <p>
+                  Intenta cambiar los filtros de búsqueda.
+                </p>
+
+              </td>
+
+            </tr>
+
+          </table>
+
+        </div>
+
+
+        <!-- PAGINADOR -->
+        <mat-paginator
+          [length]="total()"
+          [pageSize]="limit()"
+          [pageIndex]="page() - 1"
+          [pageSizeOptions]="[5, 10, 20, 50]"
+          showFirstLastButtons
+          (page)="cambiarPagina($event)"
+        >
+        </mat-paginator>
+
+      }
+
+    </mat-card-content>
+
+  </mat-card>
+
+</div>
